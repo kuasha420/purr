@@ -71,8 +71,9 @@ class RecipeManager:
                 attr = getattr(mod, attr_name)
                 if isinstance(attr, type) and issubclass(attr, BaseRecipe) and attr is not BaseRecipe:
                     instance = attr()
-                    if instance.id:
+                    if instance.id and instance.id not in self._recipes:
                         self._recipes[instance.id] = instance
+
 
     def list_recipes(self) -> List[BaseRecipe]:
         """
@@ -91,8 +92,11 @@ class RecipeManager:
         if not recipe:
             return RecipeResult(False, f"Recipe '{recipe_id}' not found.")
 
-        # 1. Prerequisite checks
-        pre = recipe.check_prerequisites()
+        # 1. Prerequisite checks (with auto-installation during apply)
+        try:
+            pre = recipe.check_prerequisites(auto_install=True)
+        except TypeError:
+            pre = recipe.check_prerequisites()
         if not pre.success:
             return RecipeResult(False, f"Prerequisite check failed: {pre.message}", pre.data)
 

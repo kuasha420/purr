@@ -16,6 +16,10 @@ class RecipeResult:
         self.message = message
         self.data = data or {}
 
+    @property
+    def details(self) -> Dict[str, Any]:
+        return self.data
+
     def to_dict(self) -> Dict[str, Any]:
         return {
             "success": self.success,
