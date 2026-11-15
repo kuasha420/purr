@@ -1571,7 +1571,7 @@ def run_recipe_command(subargs):
         res = r.sync()
         if res.success:
             print(f"\n{Colors.BOLD}{Colors.GREEN}===================================================================================={Colors.RESET}")
-            print(f"{Colors.BOLD}{Colors.GREEN}       [✔] Recipe '{target_id}' synchronized successfully!                          {Colors.RESET}")
+            print(f"{Colors.BOLD}{Colors.GREEN}       [✔] Recipe '{r.id}' synchronized successfully!                          {Colors.RESET}")
             print(f"{Colors.BOLD}{Colors.GREEN}===================================================================================={Colors.RESET}\n")
         else:
             print(f"\n{Colors.BOLD}{Colors.RED}[✖] Recipe synchronization failed: {res.message}{Colors.RESET}\n")

@@ -740,7 +740,7 @@ def patch_waydroid_app_manager() -> Tuple[bool, str]:
             is_locked = False
             try:
                 import sys, os, logging
-                for _p in ["/usr/share/purr", "/usr/local/share/purr", "/home/psl/purr", os.path.expanduser("~/.local/share/purr"), os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))]:
+                for _p in ["/usr/share/purr", "/usr/local/share/purr", os.path.expanduser("~/.local/share/purr"), os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))]:
                     if os.path.exists(_p) and _p not in sys.path:
                         sys.path.insert(0, _p)
                 from recipes.waydroid_native.recipe import WaydroidNativeRecipe

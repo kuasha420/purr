@@ -27,6 +27,7 @@ source=(
     "data/purr.desktop"
     "data/purr-tray.desktop"
     "data/icons/purr.svg"
+    "data/hooks/90-purr-subsystem-convergence.hook"
     "completions/purr.bash"
     "completions/_purr.zsh"
     "man/man1/purr.1"
@@ -58,7 +59,7 @@ sha256sums=(
     'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
     'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
     'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP' 'SKIP'
-    'SKIP' 'SKIP'
+    'SKIP' 'SKIP' 'SKIP'
 )
 
 package() {
